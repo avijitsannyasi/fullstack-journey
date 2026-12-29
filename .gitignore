@@ -1,0 +1,6 @@
+node_modules/
+.env
+# Personal files: this repository is public when served by GitHub Pages
+*.docx
+*.local.md
+my-journey-backup-*.json

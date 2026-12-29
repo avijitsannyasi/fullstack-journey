@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My full-stack journey</title>
+<meta name="description" content="A day-by-day full-stack learning plan with notes, tick marks, flashcards and a study timer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f8a'/%3E%3Cpath d='M8 17l6 6L25 10' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper font-sans text-base leading-relaxed text-ink">
+
+<header class="sticky top-0 z-10 border-b border-line bg-paper">
+  <div class="wrap flex min-h-15 items-center justify-between gap-3">
+    <nav aria-label="Sections" class="flex min-w-0 gap-4 overflow-x-auto text-[15px] sm:gap-6">
+      <a class="flex min-h-11 shrink-0 items-center hover:text-blue" href="#next">Next</a>
+      <a class="flex min-h-11 shrink-0 items-center hover:text-blue" href="#roadmap">Roadmap</a>
+      <a class="flex min-h-11 shrink-0 items-center hover:text-blue" href="#cards">Flashcards</a>
+      <a class="flex min-h-11 shrink-0 items-center hover:text-blue" href="#week">Weekly review</a>
+      <a class="flex min-h-11 shrink-0 items-center hover:text-blue" href="#tools">Tools</a>
+    </nav>
+    <button id="account" type="button" class="btn shrink-0 text-[15px]">Sign in</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap grid gap-8 py-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14 lg:py-12">
+    <div class="min-w-0">
+      <h1 class="text-4xl leading-[1.05] font-semibold sm:text-5xl">My full-stack journey</h1>
+      <p class="mt-3 max-w-prose text-soft">React developer adding Next.js, TypeScript, Express, MongoDB and MySQL. 30 December 2026 to 25 April 2027.</p>
+      <p class="mt-6 flex items-end gap-3"><strong id="pct" class="text-7xl leading-none font-semibold text-blue sm:text-8xl">0%</strong><span id="pctNote" class="pb-1"></span></p>
+      <dl id="stats" class="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-4"></dl>
+      <p id="pace" class="mt-4 text-soft"></p>
+      <p id="sync" role="status" class="mt-2 text-[15px] text-soft"></p>
+    </div>
+    <div class="min-w-0">
+      <div id="map" class="grid gap-3"></div>
+      <p class="mt-3 text-[14px] text-soft">Each square is a day. It fills when every box is ticked. Dashed squares are optional exam-time revision. The red ring marks your next day.</p>
+    </div>
+  </section>
+
+  <section id="next" class="bg-band text-white">
+    <div class="wrap grid gap-8 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+      <div id="nextDay" class="min-w-0"></div>
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold">Study timer</h2>
+        <p id="tStage" class="mt-2"></p>
+        <p id="tClock" class="text-6xl leading-tight font-semibold tabular-nums">15:00</p>
+        <div id="tBars" class="my-3 flex gap-1"></div>
+        <div class="flex flex-wrap gap-2">
+          <button id="tGo" type="button" class="btn">Start</button>
+          <button id="tSkip" type="button" class="btn">Skip part</button>
+          <button id="tReset" type="button" class="btn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="wrap py-12">
+    <h2 class="h2">Roadmap</h2>
+    <p class="mt-2 max-w-prose text-soft">Tick a topic once you can explain it. Tick the hands-on task only after you have done it. If you miss a day, take the next unticked one and keep the usual hours.</p>
+    <div id="areas" role="group" aria-label="Area" class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5"></div>
+    <div class="mt-5 grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-10">
+      <div class="min-w-0 lg:sticky lg:top-20 lg:self-start">
+        <div class="flex gap-2">
+          <label class="min-w-0 flex-1"><span class="mb-1 block text-[15px]">Search</span><input id="q" type="search" class="field w-full" placeholder="middleware, joins"></label>
+          <label class="min-w-0 shrink-0"><span class="mb-1 block text-[15px]">Show</span>
+            <select id="show" class="field"><option value="all">All</option><option value="open">Not finished</option><option value="done">Finished</option><option value="notes">With notes</option></select></label>
+        </div>
+        <p id="found" role="status" class="my-2 text-[15px] text-soft"></p>
+        <nav id="dates" aria-label="Dates" class="relative h-80 overflow-y-auto overscroll-contain rounded-md border border-line lg:h-[calc(100dvh-220px)] lg:min-h-72"></nav>
+      </div>
+      <div id="detail" class="min-w-0 scroll-mt-20"></div>
+    </div>
+  </section>
+
+  <section id="cards" class="bg-wash">
+    <div class="wrap py-12">
+      <h2 class="h2">Flashcards</h2>
+      <p class="mt-2 max-w-prose text-soft">One question from each day. Answer aloud first, then look. Five cards fit well in an exam-day break.</p>
+      <label class="mt-5 block"><span class="mb-1 block text-[15px]">Cards from</span><select id="deck" class="field max-w-full"></select></label>
+      <div id="card" class="mt-4 max-w-3xl rounded-lg border border-line bg-paper p-5 sm:p-8"></div>
+    </div>
+  </section>
+
+  <section id="week" class="wrap py-12">
+    <h2 class="h2">Weekly review</h2>
+    <label class="mt-4 block"><span class="mb-1 block text-[15px]">Week</span><select id="weekSel" class="field max-w-full"></select></label>
+    <div id="weekList" class="mt-4 max-w-3xl"></div>
+  </section>
+
+  <section id="tools" class="bg-wash">
+    <div class="wrap grid gap-10 py-12 lg:grid-cols-2 lg:gap-14">
+      <div class="min-w-0"><h2 class="h2">Quick revision tools</h2><ul id="toolList" class="mt-4 grid gap-3"></ul></div>
+      <div class="min-w-0">
+        <h2 class="h2">Rules for this journey</h2>
+        <ul id="rules" class="mt-4 grid list-disc gap-2 pl-5"></ul>
+        <h2 class="mt-8 text-2xl font-semibold">Backup</h2>
+        <p class="mt-1 text-soft">Save your ticks and notes to a file, or load them on another device.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button id="exp" type="button" class="btn">Download backup</button>
+          <button id="impBtn" type="button" class="btn">Load backup</button>
+          <input id="imp" type="file" accept="application/json,.json" class="hidden" aria-label="Backup file">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap py-8 text-center text-lg font-semibold">Consistency beats cramming. Build, explain, revise, repeat.</footer>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/roadmap.js"></script>
+<script src="js/notes-1.js"></script>
+<script src="js/notes-2.js"></script>
+<script src="js/notes-3.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

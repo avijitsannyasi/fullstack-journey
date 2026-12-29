@@ -1,0 +1,61 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../js/app.js";
+
+@theme {
+  --font-sans: "Literata", Georgia, "Times New Roman", serif;
+  --color-paper: light-dark(#ffffff, #0f1217);
+  --color-ink: light-dark(#10131a, #eceef2);
+  --color-soft: light-dark(#4d5563, #aab2bf);
+  --color-line: light-dark(#ccd2da, #343c48);
+  --color-wash: light-dark(#f1f4f7, #181d25);
+  --color-blue: light-dark(#0b4f8a, #7cb8ec);
+  --color-onblue: light-dark(#ffffff, #0f1217);
+  --color-red: light-dark(#c1121f, #ff7b83);
+  --color-band: light-dark(#0b4f8a, #0c3459);
+}
+
+@layer base {
+  html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { overflow-x: clip; }
+  [hidden] { display: none !important; }
+  button, summary, select { cursor: pointer; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 2px; }
+  input[type="checkbox"] { accent-color: var(--color-blue); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-paper px-4 font-semibold text-ink hover:border-blue disabled:opacity-50; }
+  .btn-main { @apply border-blue bg-blue text-onblue; }
+  .field { @apply min-h-11 rounded-md border border-line bg-paper px-3 text-base text-ink; }
+  .h2 { @apply text-3xl leading-tight font-semibold sm:text-4xl; }
+
+  .cell { @apply relative h-8 min-w-0 rounded-[4px] border border-line bg-paper text-[13px] leading-none text-soft hover:border-blue; }
+  .cell[data-opt] { @apply border-dashed; }
+  .cell[data-s="some"] { background: linear-gradient(to top, color-mix(in srgb, var(--color-blue) 32%, transparent) 50%, transparent 50%); @apply text-ink; }
+  .cell[data-s="done"] { @apply border-blue bg-blue font-semibold text-onblue; }
+  .cell[data-now] { box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-red); }
+
+  .area { @apply min-h-11 min-w-0 rounded-md border border-line bg-paper px-3 py-2 text-left text-[15px] hover:border-blue; }
+  .area[aria-pressed="true"] { @apply border-ink; box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .area-all { background: var(--color-ink); }
+  .area-frontend { background: var(--color-blue); }
+  .area-backend { background: var(--color-red); }
+  .area-database { background: light-dark(#a86400, #f0b352); }
+  .area-other { background: light-dark(#6a7280, #97a0ae); }
+  .date { @apply flex min-h-14 w-full items-center gap-3 border-b border-line px-2 py-2 text-left hover:bg-wash; }
+  .date[aria-current] { @apply bg-blue text-onblue; }
+  .date[aria-current] b { color: inherit; }
+  .date[aria-current] [class*="area-"] { background: currentColor; }
+
+  .tick { @apply flex min-h-11 cursor-pointer items-start gap-3 py-2; }
+  .tick input { @apply mt-1 size-5 shrink-0; }
+  .tick:has(:checked) .tick-title { @apply text-soft line-through decoration-1; }
+}
